@@ -67,10 +67,10 @@ jobs:
         runs-on: ${{ matrix.os_version }}
 
         steps:
-          - uses: actions/checkout@v4
+          - uses: actions/checkout@v5
 
           - name: Install Python
-            uses: actions/setup-python@v4
+            uses: actions/setup-python@v5
             with:
                 python-version: ${{ matrix.python_version }}
 
@@ -107,7 +107,7 @@ jobs:
 
 
           - name: Checkout opensim-core repository
-            uses: actions/checkout@v4
+            uses: actions/checkout@v5
             with:
                 # repository: mrrezaie/opensim-core
                 # path: opensim-core
@@ -203,7 +203,7 @@ jobs:
             run: echo "date=$(date +'%Y%m%d')" >> $GITHUB_ENV
 
           - name: Upload opensim-core
-            uses: actions/upload-artifact@v4
+            uses: actions/upload-artifact@v5
             with:
               name: ${{ matrix.label }}-${{ env.date }}
               path: ~/opensim_core_install # /sdk/Python/dist/*.whl
