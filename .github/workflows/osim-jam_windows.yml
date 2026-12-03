@@ -96,7 +96,7 @@ jobs:
 
 
           - name: Install Python ${{ matrix.python_version }}
-            uses: actions/setup-python@v4
+            uses: actions/setup-python@v5
             with:
                 python-version: ${{ matrix.python_version }}
 
@@ -122,7 +122,7 @@ jobs:
 
 
           - name: Checkout opensim-core repository
-            uses: actions/checkout@v4
+            uses: actions/checkout@v5
             with:
                 repository: ${{ matrix.user }}/opensim-core
                 path: opensim-core
@@ -135,16 +135,16 @@ jobs:
                 ls ~/opensim-core
 
 
-          - name: Cache opensim-core dependencies
-            id: cache-dependencies
-            uses: actions/cache@v4
-            with:
-                path: ~/install_deps
-                key: ${{ runner.os }}-dependencies-${{ hashFiles('opensim-core/dependencies/*') }}
+          # - name: Cache opensim-core dependencies
+          #   id: cache-dependencies
+          #   uses: actions/cache@v5
+          #   with:
+          #       path: ~/install_deps
+          #       key: ${{ runner.os }}-dependencies-${{ hashFiles('opensim-core/dependencies/*') }}
 
 
           - name: Build opensim-core dependencies
-            if: steps.cache-dependencies.outputs.cache-hit != 'true'
+            # if: steps.cache-dependencies.outputs.cache-hit != 'true'
             run: |
                 mkdir ~/build_deps
                 chdir ~/build_deps
@@ -178,7 +178,7 @@ jobs:
 
           # - name: Cache opensim-core
           #   id: cache-core
-          #   uses: actions/cache@v4
+          #   uses: actions/cache@v5
           #   with:
           #       path: ~/install_core
           #       key: ${{ runner.os }}-${{ steps.opensim-core-commit.outputs.hash }}
@@ -245,7 +245,7 @@ jobs:
 
           - name: Clone opensim-models Geometry
             if: ${{ matrix.gui == 'OFF' }}
-            uses: actions/checkout@v4
+            uses: actions/checkout@v5
             with:
                 repository: opensim-org/opensim-models
                 path: 'opensim-models'
@@ -276,7 +276,7 @@ jobs:
 
           - name: Checkout ezc3d main
             if: ${{ matrix.gui == 'OFF' }}
-            uses: actions/checkout@v4
+            uses: actions/checkout@v5
             with:
                 repository: pyomeca/ezc3d
                 path: ezc3d
@@ -325,7 +325,7 @@ jobs:
 
           - name: Upload opensim API and ezc3d wheel files
             if: ${{ matrix.gui == 'OFF' }}
-            uses: actions/upload-artifact@v4
+            uses: actions/upload-artifact@v5
             with:
                 name: ${{ matrix.label }}-${{ env.date }}
                 path: |
@@ -368,7 +368,7 @@ jobs:
           - name: Cache NetBeans install
             if: ${{ matrix.gui == 'ON' }}
             id: cache-netbeans
-            uses: actions/cache@v4
+            uses: actions/cache@v5
             with:
               path: C:\Program Files\NetBeans-17.0
               key: ${{ runner.os }}-netbeans-17
@@ -413,7 +413,7 @@ jobs:
 
 
           # - name: Clone opensim-gui repository
-          #   uses: actions/checkout@v4
+          #   uses: actions/checkout@v5
           #   with:
           #       repository: opensim-org/opensim-gui
           #       path: 'opensim-gui'
@@ -531,7 +531,7 @@ jobs:
 
           - name: Upload GUI installer
             if: ${{ matrix.gui == 'ON' }}
-            uses: actions/upload-artifact@v4
+            uses: actions/upload-artifact@v5
             with:
                 name: ${{ matrix.label }}-${{ env.date }}
                 path: ~/opensim-gui/Gui/opensim/dist/installer/opensim
